@@ -1,0 +1,6 @@
+.phpunit.result.cache
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+dist/
+__pycache__/
