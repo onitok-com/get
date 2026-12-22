@@ -110,7 +110,7 @@ HTML;
                 $dlRows = '<tr><td colspan="3">Brak zapisanych pobrań dla tego konta.</td></tr>';
             }
 
-            $fnEsc = self::h($latestFile !== '' ? $latestFile : 'onitok-infra_0.2.0_all.deb');
+            $fnEsc = self::h($latestFile !== '' ? $latestFile : 'onitok-infra_0.2.1_all.deb');
             $shaEsc = self::h($latestSha);
 
             $mainHtml = <<<HTML
@@ -166,7 +166,7 @@ HTML;
         }
 
         $csrfJson = json_encode($csrf, JSON_UNESCAPED_SLASHES);
-        $latestJson = json_encode($latestFile ?? 'onitok-infra_0.2.0_all.deb', JSON_UNESCAPED_SLASHES);
+        $latestJson = json_encode($latestFile ?? 'onitok-infra_0.2.1_all.deb', JSON_UNESCAPED_SLASHES);
         $baseJson = json_encode((string)$cfg['base_url'], JSON_UNESCAPED_SLASHES);
 
         $scriptHtml = '';
@@ -198,7 +198,7 @@ HTML;
           out.textContent = 'Błąd: ' + (data.error || res.status);
           return;
         }
-        const f = LATEST_FILE || 'onitok-infra_0.2.0_all.deb';
+        const f = LATEST_FILE || 'onitok-infra_0.2.1_all.deb';
         out.textContent = 'curl -fSL -H "Authorization: Bearer ' + data.token.token + '" "' + BASE_URL + '/api.php?op=download&file=' + encodeURIComponent(f) + '" -o ' + f + ' && sudo apt-get install -y ./' + f;
       });
     }
