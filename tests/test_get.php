@@ -27,15 +27,15 @@ $relDir = $tmp . '/releases';
 mkdir($relDir, 0700, true);
 
 try {
-    $debName = 'onitok-infra_0.2.0_all.deb';
+    $debName = 'onitok-infra_0.2.1_all.deb';
     $debContent = "!<arch>\ndebian-binary   0           0     0     100644  4         `\n2.0\n";
     file_put_contents($relDir . '/' . $debName, $debContent);
     $debSha = hash('sha256', $debContent);
     file_put_contents($relDir . '/releases.json', json_encode([
         'schema' => 'onitok.releases/v1',
-        'latest' => '0.2.0',
+        'latest' => '0.2.1',
         'releases' => [[
-            'version' => '0.2.0',
+            'version' => '0.2.1',
             'package' => 'onitok-infra',
             'arch' => 'all',
             'filename' => $debName,

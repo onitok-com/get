@@ -52,7 +52,7 @@ echo "=== 7. Verifying live HTTPS https://get.onitok.com/ ==="
 curl -4 --max-time 10 -sfI https://get.onitok.com/ | head -n 6
 curl -4 --max-time 10 -sf https://get.onitok.com/api.php?op=healthz
 echo ""
-UNAUTH_DL="$(curl -4 --max-time 10 -so /dev/null -w '%{http_code}' 'https://get.onitok.com/api.php?op=download&file=onitok-infra_0.2.0_all.deb')"
+UNAUTH_DL="$(curl -4 --max-time 10 -so /dev/null -w '%{http_code}' 'https://get.onitok.com/api.php?op=download&file=onitok-infra_0.2.1_all.deb')"
 test "${UNAUTH_DL}" = "401"
 echo "unauth /api.php?op=download -> HTTP ${UNAUTH_DL}"
 UNAUTH_REL="$(curl -4 --max-time 10 -so /dev/null -w '%{http_code}' 'https://get.onitok.com/api.php?op=releases')"
